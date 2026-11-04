@@ -96,8 +96,8 @@ endclass: wb_slave
    task wb_slave::reset_phase(uvm_phase phase);
       super.reset_phase(phase);
       phase.raise_objection(this,"");
-      this.drv_if.DAT_O <= 64'bz;
-      this.drv_if.TGD_O <= 16'bz;
+      this.drv_if.slave_cb.DAT_O <= 32'bz;
+      this.drv_if.slave_cb.TGD_O <= 16'bz;
       this.drv_if.ACK_O <=  1'b0;
       this.drv_if.RTY_O  <=  1'b0;
       this.drv_if.ERR_O <=  1'b0;
@@ -121,8 +121,8 @@ endclass: wb_slave
 
 	 do begin
             if (this.drv_if.CYC_I !== 1'b1 || this.drv_if.STB_I !== 1'b1) begin
-               this.drv_if.DAT_O    <= 64'bz;
-               this.drv_if.TGD_O    <= 16'bz;
+               this.drv_if.slave_cb.DAT_O    <= 32'bz;
+               this.drv_if.slave_cb.TGD_O    <= 16'bz;
                this.drv_if.ACK_O    <=  1'b0;
                this.drv_if.RTY_O    <=  1'b0;
                this.drv_if.ERR_O     <=  1'b0;
@@ -164,8 +164,8 @@ endclass: wb_slave
 	  	 tr.sel = this.drv_if.SEL_I;
 		 read_data = read(tr.address);
 
-		 this.drv_if.DAT_O = read_data;
-		 this.drv_if.TGD_O = tr.tgd;
+		 this.drv_if.slave_cb.DAT_O <= read_data;
+		 this.drv_if.slave_cb.TGD_O <= tr.tgd;
 		 tr.status = wb_transaction::ACK;
 		 $display("SLAVE DRIVER READ: \n%s",tr.sprint());
       	      end
@@ -189,5 +189,3 @@ endclass: wb_slave
    endtask : slave_driver
 
 `endif // WB_SLAVE__SV
-
-

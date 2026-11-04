@@ -1,0 +1,8 @@
+TOP_MODULE = work.simple_ral_env_top
+TEST ?= $(if $(UVM_TEST),$(UVM_TEST),simple_reg_access_test_resdb)
+SRC_FILES = ../tests/simple_ral_env_tb_mod.sv ../hdl/simple_ral_env_top.sv
+INC_DIRS = +incdir+../include +incdir+../src +incdir+../env +incdir+../tests +incdir+../hdl
+VLOG_EXTRA = +define+SIMPLE_RAL_ENV_TOP_PATH=simple_ral_env_top.dut +incdir+$(QUESTA_BIN)/../verilog_src/uvm-1.1d/src
+RUN_TIME ?= 100us
+
+include ../../../scripts/questa.mk

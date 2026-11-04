@@ -63,7 +63,6 @@ uvm_status_e status;
  seq = uvm_reg_hw_reset_seq::type_id::create("ral_uvm_reg_hw_reset_seq",this);
         seq.model = env.regmodel;
         seq.start(null);
-        seq.wait_for_sequence_state(UVM_FINISHED);
 */
 phase.phase_done.set_drain_time(this,2000);
 phase.drop_objection(this);
@@ -73,4 +72,3 @@ endtask
 endclass : simple_RC_register_test
 
 `endif //TEST__SV1
-

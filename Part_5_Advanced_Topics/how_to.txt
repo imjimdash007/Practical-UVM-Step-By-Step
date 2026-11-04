@@ -1,0 +1,57 @@
+Part 5 simulations
+==================
+
+Each run/ or sim/ directory uses the repository-level scripts/questa.mk helper
+through its Makefile. From that directory, use:
+
+  make check                 Locate Questa and verify vlib/vlog/vsim
+  make comp                  Compile only
+  make run                   Compile and run
+  make run TEST=<test> SEED=7
+  make clean                 Remove only untracked work, vsim.wlf, compile.log,
+                             and sim.log outputs
+
+QUESTA_BIN explicitly selects the executable directory. Otherwise, the helper
+checks PATH, QUESTA_HOME, MODEL_TECH, MGC_HOME, and common installation paths.
+Questa must include the precompiled mtiUvm
+library for the UVM examples. Git is required for make clean: it checks tracked
+outputs first and preserves them. Existing VCS makefiles are retained as
+Makefile.vcs; use make -f Makefile.vcs only with the original VCS tools.
+
+Simulation entrypoints
+----------------------
+
+Example                         Default test / top                  Notes
+config_db_regular_expressions   implicit UVM test / work.top         Finite run
+phase_callbacks                wb_env_phase_cb_test / wb_env_top_mod Bounded at 100us
+registers_example               simple_reg_access_test_resdb /       Bounded at 100us;
+                                simple_ral_env_top                   uses checked-in RAL model
+spanning_phases                 wb_env_test / wb_env_top_mod         Bounded at 100us
+uvm_reactive_seq_slave          wb_env_slave_test / wb_env_top_mod   Bounded at 100us
+CoverageClosure_non_UVM          no UVM / work.test                   Plain Verilog RTL testbench
+
+For spanning_phases, the legacy spanning_phases/src/Makefile entrypoint
+forwards targets to spanning_phases/run. Simulations using a different,
+longer-running test can override the cap, for example RUN_TIME=1ms. The
+CoverageClosure RTL testbench has its own $finish; no UVM test selection is
+used there.
+
+Validation status
+-----------------
+
+The registers example completed normally at 457ns in the latest checked run
+with zero UVM errors/fatals, but 62 register-model warnings remain.
+The config DB, spanning phases, and reactive slave saved logs also report
+zero UVM errors/fatals. This is not a full regression across all tests/seeds.
+
+Pending issues:
+- phase_callbacks: the saved compilation fails on uvm_phase_cb with the
+  selected UVM 1.1d library; this example is not yet validated.
+- CoverageClosure_non_UVM: compilation succeeded, but the saved simulation
+  log has no completion footer. Do not treat it as a completed test.
+
+The UVM examples require Questa and the compatible precompiled mtiUvm library.
+Run `make check`, then `make comp` and `make run` in each entrypoint on the
+target host. Any remaining compile or simulation issues are recorded with the
+completion report; a configured Makefile alone is not evidence of a passing
+run.

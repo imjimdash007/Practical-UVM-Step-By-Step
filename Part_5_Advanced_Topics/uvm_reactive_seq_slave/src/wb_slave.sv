@@ -108,8 +108,8 @@ endfunction: end_of_elaboration_phase
 task wb_slave::reset_phase(uvm_phase phase);
    super.reset_phase(phase);
    phase.raise_objection(this,"");
-   this.drv_if.DAT_O <= 64'bz;
-   this.drv_if.TGD_O <= 16'bz;
+   this.drv_if.slave_cb.DAT_O <= 32'bz;
+   this.drv_if.slave_cb.TGD_O <= 16'bz;
    this.drv_if.ACK_O <=  1'bz;
    this.drv_if.RTY_O  <=  1'bz;
    this.drv_if.ERR_O <=  1'bz;
@@ -144,8 +144,8 @@ bit [63:0] read_data;
 
 	    do begin
          if (this.drv_if.CYC_I !== 1'b1 || this.drv_if.STB_I !== 1'b1) begin
-            this.drv_if.DAT_O    <= 64'bz;
-            this.drv_if.TGD_O    <= 16'bz;
+            this.drv_if.slave_cb.DAT_O    <= 32'bz;
+            this.drv_if.slave_cb.TGD_O    <= 16'bz;
             this.drv_if.ACK_O    <=  1'bz;
             this.drv_if.RTY_O    <=  1'bz;
             this.drv_if.ERR_O     <=  1'bz;
@@ -187,8 +187,8 @@ bit [63:0] read_data;
 					      end
 
 			wb_transaction::WRITE: begin
-						this.drv_if.DAT_O = tr.data;
-						this.drv_if.TGD_O = tr.tgd;
+						this.drv_if.slave_cb.DAT_O <= tr.data;
+						this.drv_if.slave_cb.TGD_O <= tr.tgd;
 						// I did not fill in the rest here. But you get the idea
 					      end
 		
@@ -223,5 +223,3 @@ endtask : slave_driver
 
 
 `endif // WB_SLAVE__SV
-
-

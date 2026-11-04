@@ -64,4 +64,3 @@ class wb_conmax_factory_instance_override_test_cmdline extends wb_conmax_base_te
 endclass :  wb_conmax_factory_instance_override_test_cmdline
 
 `endif //WB_CONMAX_FACTORY_INSTANCE_OVERRIDE_CMDLINE_SV
-

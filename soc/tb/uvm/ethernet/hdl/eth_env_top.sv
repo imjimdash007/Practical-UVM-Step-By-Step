@@ -22,7 +22,6 @@ module eth_env_top();
 
    logic wb_clk;
    logic rst;
-   wire  mtx_clk,mrx_clk;
 
    // Clock Generation
    parameter sim_cycle = 10;
@@ -181,10 +180,10 @@ end
      end
 
    initial begin
-      phy_log_file_desc = $fopen("../log/eth_tb_phy.log");
+      phy_log_file_desc = $fopen("questa_eth_phy.log");
       if (phy_log_file_desc < 2)
 	begin
-	   $display("*E Could not open/create eth_tb_phy.log file in ../log/ directory!");
+	   $display("*E Could not open/create questa_eth_phy.log in the run directory!");
 	   $finish;
 	end
       $fdisplay(phy_log_file_desc, "================ PHY Module  Testbench access log ================");

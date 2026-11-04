@@ -1,0 +1,9 @@
+Register-model example
+
+Run `make check`, `make comp`, and `make run` here. The default test is
+simple_reg_access_test_resdb in work.simple_ral_env_top; override it with
+TEST= or UVM_TEST=. RUN_TIME defaults to 100us because the top has a continuous
+clock. The checked-in env/ral_simple_ral_env.sv model is compiled as part of
+the testbench includes; no ralgen step is required. `make clean` requires Git
+and preserves tracked outputs. The original VCS flow remains available as
+`make -f Makefile.vcs`.

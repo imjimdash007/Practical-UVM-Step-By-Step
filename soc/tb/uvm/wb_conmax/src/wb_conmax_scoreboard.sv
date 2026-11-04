@@ -44,11 +44,11 @@ class wb_conmax_scoreboard extends uvm_scoreboard;
    extern function void write_slave(wb_transaction tr);
    extern function void report();
    extern function int get_addr(ref wb_transaction tr);
-   extern function bit report_info_hook(input id, string message, int verbosity, string filename, int line) ;
+   extern function bit report_info_hook(string id, string message, int verbosity, string filename, int line) ;
 
 endclass: wb_conmax_scoreboard
 
-   function bit wb_conmax_scoreboard::report_info_hook(input id, string message, int verbosity, string filename, int line) ;
+   function bit wb_conmax_scoreboard::report_info_hook(string id, string message, int verbosity, string filename, int line) ;
       $display("called report hook, %d",$time);
       return 1;
    endfunction: report_info_hook

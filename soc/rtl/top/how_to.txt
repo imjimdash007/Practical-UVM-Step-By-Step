@@ -1,0 +1,11 @@
+Full-SoC entrypoint
+==================
+See ../../how_to.txt for discovery, cleanup and supported block-level benches.
+
+  make check
+  make comp
+  make clean
+
+make run is blocked: debug_master_port is a stub and the legacy CPU/JTAG VPI
+integration has no portable Questa setup. Compile success is not a run pass.
+The original flow is preserved in Makefile.vcs.

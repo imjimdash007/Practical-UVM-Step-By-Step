@@ -63,14 +63,14 @@ class wb_conmax_base_test extends uvm_test;
 
       // Set the default sequencer in all the master agents
       for(int i = 0; i < 8; i++) begin
-	 uvm_config_db #(uvm_object_wrapper)::set(this, $sformatf("env.master_agent[%02d].mast_sqr.main_phase",i), "default_sequence", null);
-	 uvm_config_db #(wb_config)::set(null,$sformatf("uvm_test_top.env.master_agent[%02d]",i),"mstr_agent_cfg",master_configs[i] );
+	 uvm_config_db #(uvm_object_wrapper)::set(this, $sformatf("env.master_agent[0%0d].mast_sqr.main_phase",i), "default_sequence", null);
+	 uvm_config_db #(wb_config)::set(null,$sformatf("uvm_test_top.env.master_agent[0%0d]",i),"mstr_agent_cfg",master_configs[i] );
       end
       
 
       // Slave configuration
       for(int i = 0; i < 16; i++) begin
-	 uvm_config_db #(wb_config)::set(null,$sformatf("uvm_test_top.env.slave_agent[%02d]",i),"slv_agent_cfg",slave_configs[i] );
+	 uvm_config_db #(wb_config)::set(null,$sformatf("uvm_test_top.env.slave_agent[%0d%0d]",i/10,i%10),"slv_agent_cfg",slave_configs[i] );
       end
 
       env = wb_conmax_env::type_id::create("env", this);
@@ -81,4 +81,3 @@ class wb_conmax_base_test extends uvm_test;
 endclass : wb_conmax_base_test
 
 `endif //WB_CONMAX_BASE_TEST
-

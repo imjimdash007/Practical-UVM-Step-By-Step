@@ -1,0 +1,6 @@
+TOP_MODULE = work.top
+TEST ?= $(if $(UVM_TEST),$(UVM_TEST),)
+SRC_FILES = ../src/top.sv
+INC_DIRS = +incdir+../src
+
+include ../../../scripts/questa.mk

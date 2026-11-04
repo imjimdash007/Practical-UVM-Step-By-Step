@@ -56,4 +56,3 @@ class wb_conmax_factory_instance_override_test extends wb_conmax_base_test;
 endclass :  wb_conmax_factory_instance_override_test
 
 `endif //WB_CONMAX_FACTORY_INSTANCE_OVERRIDE_SV
-

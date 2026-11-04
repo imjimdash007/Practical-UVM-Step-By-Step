@@ -37,7 +37,7 @@ initial
          repeat (rst_delay) @(clk);
          rst = 1'b0;
          @(clk);
-         #100000000000 $finish;
+         #(64'd100000000000) $finish;
 
    end
 

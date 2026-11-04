@@ -1,0 +1,7 @@
+Configuration database regular-expression example
+
+Run `make check`, `make comp`, and `make run` here. The top is work.top; it
+includes my_env_pkg.sv, so only top.sv is compiled explicitly. No test name is
+required by this example. Override with `make run UVM_TEST=<test> SEED=7` if
+you add a test. `make clean` requires Git and preserves any tracked outputs.
+The original VCS flow remains available as `make -f Makefile.vcs`.

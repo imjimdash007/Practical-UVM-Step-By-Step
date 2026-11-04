@@ -1,0 +1,13 @@
+Ethernet UVM simulation
+=======================
+From this directory:
+  make check
+  make run
+  make run TEST=eth_transmit_event_sync_test SEED=123
+  make clean
+
+See ../../../../how_to.txt for Windows/Linux discovery and overrides.
+compile.log and sim.log hold diagnostics. Check normal completion and the
+UVM error/fatal summary; reaching a time limit alone is not a test pass.
+Git is required for clean; tracked files are preserved, untracked logs removed.
+The original VCS flow remains in Makefile.vcs.

@@ -1,0 +1,14 @@
+Wishbone conmax UVM simulation
+==============================
+From this directory:
+  make check
+  make run
+  make run TEST=wb_conmax_flat_seq_test SEED=123
+  make clean
+
+The latest checked default run completed at 535ns with zero UVM errors/fatals.
+Simulator warnings remain. Other tests/seeds require separate validation.
+See ../../../../how_to.txt for Windows/Linux discovery and overrides.
+compile.log and sim.log hold diagnostics.
+Git is required for clean; tracked files are preserved, untracked logs removed.
+The original VCS flow remains in Makefile.vcs.

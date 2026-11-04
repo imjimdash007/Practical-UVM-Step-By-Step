@@ -1,0 +1,14 @@
+SPI UVM simulation
+===================
+From this directory:
+  make check
+  make run
+  make run TEST=wb_spi_env_test SEED=123 RUN_TIME=1ms
+  make clean
+
+The default 100us run is bounded. The saved run has no final UVM summary;
+completion is not yet verified. A simulator exit with zero errors is not
+proof that all UVM phases or checks completed.
+See ../../../../how_to.txt for Windows/Linux discovery and overrides.
+Git is required for clean; tracked files are preserved, untracked logs removed.
+The original VCS flow remains in Makefile.vcs.

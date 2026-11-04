@@ -30,10 +30,10 @@ interface wb_slave_if (input bit clk, input bit rst);
    // Common Signals
    wire CYC_I;
    wire [31:0] DAT_I;
-   wire [31:0] DAT_O;
+   logic [31:0] DAT_O;
    wire        RST_I;
    wire [15:0] TGD_I;
-   wire [15:0] TGD_O;
+   logic [15:0] TGD_O;
    // Slave Signals
    logic       ACK_O	;
    wire [31:0] ADR_I;	

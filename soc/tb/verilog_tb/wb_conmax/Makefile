@@ -1,14 +1,8 @@
-include include.mk
-
-compile: 
-	vcs +v2k -f ${TB_FILELIST} +incdir+${TB_INCDIR} -f ${RTL_FILELIST} +incdir+${RTL_INCDIR} -debug_pp +incdir+${RTL_COMMON}  +incdir+${TB_COMMON} -l vcs.log  +systemverilogext+.sv
-
-run:
-	simv -l run.log -gui
-
-clean:
-	rm -rf csrc simv* *.log
-
-all: clean compile run
-	
-
+export ROOT := $(abspath ../../..)
+TOP_MODULE := test
+QUESTA_UVM := 0
+SRC_FILES :=
+INC_DIRS := $(addprefix +incdir+,. ../../../rtl/wb_conmax ../../../rtl/common ../../../rtl/include)
+VLOG_EXTRA := -f filelist -f ../../../rtl/wb_conmax/filelist
+RUN_TIME ?= 100us
+include ../../../../scripts/questa.mk

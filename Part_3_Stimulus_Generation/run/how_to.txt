@@ -1,0 +1,102 @@
+Part 3 - Running with Questa on Windows and Linux
+================================================
+
+Requirements
+------------
+- GNU Make.
+- Git (used by cleanup to protect tracked example files).
+- A licensed Questa installation for your operating system.
+- On Windows, PowerShell is used for discovery and cleanup.
+- On Linux, a POSIX shell and standard Unix utilities are used.
+
+Run all commands below from this run directory.
+
+Quick start (same commands on Windows and Linux)
+----------------------------------------------
+make check
+make run
+
+make check prints the detected OS and Questa executable directory, then
+checks for vlib, vlog, and vsim.
+
+make run creates the work library if needed, compiles the sources, and
+runs wb_env_test_grab in batch mode. Running just make does the same thing.
+
+Other commands
+--------------
+make run TEST=wb_env_test_priority SEED=123
+make comp
+make clean
+make help
+
+make comp compiles without simulating.
+make clean removes work, vsim.wlf, compile.log, and sim.log.
+Tracked outputs are preserved. Cleanup stops if Git cannot verify tracking.
+It preserves the supplied modelsim.ini and example transcript.
+
+The run makefile uses the shared scripts/questa.mk helper at the repository
+root. Keep the example inside the repository so the relative include works.
+
+Automatic Questa discovery
+-------------------------
+The makefile searches in this order:
+1. vsim on PATH.
+2. QUESTA_HOME, MODEL_TECH, and MGC_HOME, if set.
+3. Common installation locations:
+   Windows: questasim* or questa* on the system drive, Siemens installations
+            under Program Files, and Intel FPGA installation directories.
+   Linux:   /opt/questasim*, /opt/questa*, /opt/siemens/questa*,
+            /opt/mentor/questa*, /tools/questa*, /tools/mentor/questa*,
+            and /opt/intelFPGA*/*/questa*.
+
+It checks the installation root and OS-appropriate executable subdirectories:
+Windows: win64, bin, win32.
+Linux:   bin, linux_x86_64, linux.
+
+Custom installation locations
+-----------------------------
+For an installation outside the searched locations, pass its root using
+QUESTA_HOME or its executable directory using QUESTA_BIN.
+QUESTA_BIN overrides automatic discovery, including PATH.
+Quote the entire assignment when the path contains spaces.
+
+Windows PowerShell examples:
+make run "QUESTA_HOME=C:\Program Files\Siemens\Questa"
+make run "QUESTA_BIN=C:\questasim64_2024.1\win64"
+
+Linux examples:
+make run QUESTA_HOME=/tools/custom/questa
+make run QUESTA_BIN=/tools/custom/questa/bin
+make run "QUESTA_BIN=/tools/Questa Installation/bin"
+
+VLIB, VLOG, and VSIM can also override individual tool executable paths.
+
+Explicit makefile selection
+--------------------------
+Windows PowerShell:
+make -f .\Makefile.questa run
+
+Linux:
+make -f Makefile.questa run
+
+The -f option is required when specifying a makefile.
+Do not use make .\Makefile.questa run: without -f, the filename is treated
+as a target rather than as the makefile to load.
+
+The default Makefile selects Questa on both Windows and Linux.
+The original VCS flow is available on Linux with:
+make -f Makefile.vcs
+
+Logs and troubleshooting
+------------------------
+compile.log contains compiler output.
+sim.log contains simulation output and the UVM report summary.
+Check UVM_ERROR and UVM_FATAL counts in the simulation summary.
+
+If a required tool is missing, the build stops with an error. Add the Questa
+executables to PATH or specify QUESTA_HOME or QUESTA_BIN as shown above.
+If multiple installations exist, use QUESTA_BIN to select one explicitly.
+
+License errors must be resolved using your site's Questa license setup.
+The makefile detects an existing installation; it does not install Questa
+or configure licenses. VCS_HOME is not required for the Questa flow.

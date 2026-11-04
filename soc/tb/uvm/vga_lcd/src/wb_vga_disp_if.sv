@@ -17,12 +17,12 @@
 
 interface wb_vga_disp_if();
 
-   logic clk_p;                   // VGA pixel clock output
-   logic hsync;               // horizontal sync
-   logic vsync;               // vertical sync
-   logic csync;               // composite sync
-   logic blank;               // blanking signal
-   logic [ 7:0] red, green, blue; // RGB color signals
+   wire clk_p;                   // VGA pixel clock output
+   wire hsync;               // horizontal sync
+   wire vsync;               // vertical sync
+   wire csync;               // composite sync
+   wire blank;               // blanking signal
+   wire [ 7:0] red, green, blue; // RGB color signals
 
    clocking vga_if_out_cb @(posedge clk_p);
       output 	clk_p;                   // VGA pixel clock output

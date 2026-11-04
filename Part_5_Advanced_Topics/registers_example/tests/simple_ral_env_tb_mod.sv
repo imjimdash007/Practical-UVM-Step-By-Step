@@ -6,6 +6,7 @@
 `include "mstr_slv_intfs.incl"
 module simple_ral_env_tb_mod;
 
+`include "uvm_macros.svh"
 import uvm_pkg::*;
 
 `include "simple_ral_env.sv"
@@ -31,4 +32,3 @@ import uvm_pkg::*;
 endmodule: simple_ral_env_tb_mod
 
 `endif // SIMPLE_RAL_ENV_TB_MOD__SV
-

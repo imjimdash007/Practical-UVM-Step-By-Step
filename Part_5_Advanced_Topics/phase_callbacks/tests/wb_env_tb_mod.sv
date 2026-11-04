@@ -7,6 +7,7 @@
  `include "mstr_slv_intfs.incl"
 module wb_env_tb_mod;
 
+   `include "uvm_macros.svh"
    import uvm_pkg::*;
 
  `include "wb_env_env.sv"
@@ -33,4 +34,3 @@ module wb_env_tb_mod;
 endmodule: wb_env_tb_mod
 
 `endif // WB_ENV_TB_MOD__SV
-

@@ -1061,7 +1061,7 @@ always @(posedge gpio_testbench.gpio_top.wb_inta_o)
 integer 	i;
 initial begin
 `ifdef GPIO_DUMP_VCD
-	$dumpfile("../out/gpio_testbench.vcd");
+	$dumpfile("gpio_testbench.vcd");
 	$dumpvars(0);
 `endif
 	nr_failed = 0;

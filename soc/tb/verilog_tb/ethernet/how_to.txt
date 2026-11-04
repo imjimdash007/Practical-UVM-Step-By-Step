@@ -1,0 +1,13 @@
+Ethernet Verilog simulation
+===========================
+From this directory:
+  make check
+  make run
+  make run RUN_TIME=1ms
+  make clean
+
+Default run: 100us smoke test, not proof of full functional completion.
+Inspect compile.log and sim.log for errors and testbench checks.
+See ../../../how_to.txt for installation discovery and remaining limitations.
+Git is required for cleanup; tracked files are preserved.
+The original VCS flow remains in Makefile.vcs.

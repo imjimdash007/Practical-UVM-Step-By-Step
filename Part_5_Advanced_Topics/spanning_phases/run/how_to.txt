@@ -1,0 +1,8 @@
+Spanning-phases example
+
+Run `make check`, `make comp`, and `make run` here. The default test is
+wb_env_test in work.wb_env_top_mod; override it with TEST= or UVM_TEST=.
+RUN_TIME defaults to 100us because the HDL clock process is continuous; adjust
+the bound for tests that need longer. The legacy src/Makefile forwards to this
+directory. `make clean` requires Git and preserves tracked outputs. The
+original VCS flow remains available as `make -f Makefile.vcs`.

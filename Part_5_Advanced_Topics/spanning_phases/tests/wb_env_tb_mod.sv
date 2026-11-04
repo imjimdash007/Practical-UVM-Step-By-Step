@@ -7,11 +7,14 @@
  `include "mstr_slv_intfs.incl"
 module wb_env_tb_mod;
 
+   `include "uvm_macros.svh"
    import uvm_pkg::*;
 
  `include "wb_env_env.sv"
  `include "wb_env_test.sv"  //ToDo: Change this name to the testcase file-name
- `include "wb_env_test_phase_cb.sv"  //ToDo: Change this name to the testcase file-name
+ `ifndef QUESTA_NO_UVM_PHASE_CB
+ `include "wb_env_test_phase_cb.sv"
+ `endif
 
    // ToDo: Include all other test list here
    typedef virtual wb_master_if v_if1;
@@ -33,4 +36,3 @@ module wb_env_tb_mod;
 endmodule: wb_env_tb_mod
 
 `endif // WB_ENV_TB_MOD__SV
-

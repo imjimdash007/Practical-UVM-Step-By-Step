@@ -61,4 +61,3 @@ sequence_1 seq1;
 endclass :  wb_conmax_factory_type_override_test
 
 `endif //WB_CONMAX_FACTORY_TYPE_OVERRIDE_SV
-

@@ -58,7 +58,7 @@ class mii_tx_drv extends uvm_driver # (mii_transaction);
    extern protected virtual task send_trans(mii_transaction tr); 
    extern protected virtual task tx_driver();
 
-   extern function init_signals();
+   extern function void init_signals();
 
 endclass: mii_tx_drv
 
@@ -128,8 +128,7 @@ endclass: mii_tx_drv
       
    endtask: send_trans
 
-   function void init_signals();
+   function void mii_tx_drv::init_signals();
    endfunction 
 
 `endif // MII_TX_DRV__SV
-

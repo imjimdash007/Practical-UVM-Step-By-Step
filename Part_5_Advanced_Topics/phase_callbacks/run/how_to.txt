@@ -1,0 +1,8 @@
+Phase-callback example
+
+Run `make check`, `make comp`, and `make run` here. The default test is
+wb_env_phase_cb_test in work.wb_env_top_mod; override it with TEST= or
+UVM_TEST=. RUN_TIME defaults to 100us because the HDL clock process is
+continuous; override the bound if a selected test needs longer. `make clean`
+requires Git and preserves tracked outputs. The original VCS flow remains
+available as `make -f Makefile.vcs`.

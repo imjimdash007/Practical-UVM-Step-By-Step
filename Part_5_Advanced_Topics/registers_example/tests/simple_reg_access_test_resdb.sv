@@ -30,7 +30,6 @@ string m_paths[$];
 	env.regmodel.get_hdl_path(m_paths,"");
 	$display("This path is %s %d",m_paths.pop_front(),m_paths.size());
 	m_reg_access_seq.start(null);
-        m_reg_access_seq.wait_for_sequence_state(UVM_FINISHED);
 
 phase.phase_done.set_drain_time(this,2000);
 phase.drop_objection(this);
@@ -40,4 +39,3 @@ endtask
 endclass : simple_reg_access_test_resdb
 
 `endif //TEST__SV2
-

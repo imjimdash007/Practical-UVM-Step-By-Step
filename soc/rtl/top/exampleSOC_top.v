@@ -128,7 +128,7 @@ module exampleSOC_top
     input clk_i, 
     input [31:0] m_data_pad_i, 
     input [31:0] m_addr_pad_i, 
-    input m_sel_pad_i, 
+    input [3:0] m_sel_pad_i,
     input m_we_pad_i, 
     input m_cyc_pad_i,
     input m_stb_pad_i
@@ -837,9 +837,6 @@ wb_conmax_top	#(32,
    assign wbs_ds3_bte_i = 0;
    assign wbs_ds3_cti_i = 0;   
 
-   wire wbm_or12_i_cti;
-   wire wbm_or12_i_bte;
-
    // Programmable interrupt controller lines (aka. IRQ lines)
    assign 	 pic_ints[30] = 1'b0;
    assign 	 pic_ints[29] = 1'b0;
@@ -1160,6 +1157,7 @@ wb_conmax_top	#(32,
 
    
 wire [31:0] wb_dat_o,wb_adr_i;
+wire wb_stb_i, wb_cyc_i, wb_ack_o;
    rom rom1(
 	    // Outputs
 	    .wb_dat_o			(wb_dat_o[31:0]),
@@ -1191,7 +1189,7 @@ wire [31:0] wb_dat_o,wb_adr_i;
    
    
    
-wire		int;
+wire		vga_int;
 wire	[31:0]	wb_addr_o;
 wire	[31:0]	wb_data_i;
 wire	[31:0]	wb_data_o;
@@ -1207,9 +1205,6 @@ wire	[31:0]	wb_addr_i;
 wire	[31:0]	wbm_data_i;
 wire	[3:0]	wb_sel_i;
 wire		wb_we_i;
-wire		wb_stb_i;
-wire		wb_cyc_i;
-wire		wb_ack_o;
 wire		wb_rty_o;
 wire		wb_err_o;
 reg		pclk_i;

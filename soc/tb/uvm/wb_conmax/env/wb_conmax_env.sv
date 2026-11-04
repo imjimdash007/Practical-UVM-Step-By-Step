@@ -57,12 +57,12 @@ function void wb_conmax_env::build_phase(uvm_phase phase);
 
    // Build Masters
    for(integer i = 0; i < 8; i++) begin
-      master_agent[i] = wb_master_agent::type_id::create($sformatf("master_agent[%02d]",i),this); 
+      master_agent[i] = wb_master_agent::type_id::create($sformatf("master_agent[0%0d]",i),this);
       uvm_config_db #(uvm_object_wrapper)::set(this, {master_agent[i].get_name(), ".", "seqr.main_phase"}, "default_sequence", sequence_0::get_type());
    end
    // Build Slaves
    for(integer i = 0; i < 16; i++) begin
-      slave_agent[i] = wb_slave_agent::type_id::create($sformatf("slave_agent[%02d]",i),this); 
+      slave_agent[i] = wb_slave_agent::type_id::create($sformatf("slave_agent[%0d%0d]",i/10,i%10),this);
       uvm_config_db #(uvm_object_wrapper)::set(this, {slave_agent[i].get_name(), ".", "seqr.main_phase"}, "default_sequence",sequence_0::get_type());
    end
    
@@ -147,4 +147,3 @@ task wb_conmax_env::shutdown_phase(uvm_phase phase);
    super.shutdown_phase(phase);
 endtask:shutdown_phase
 `endif // WB_ENV_ENV__SV
-

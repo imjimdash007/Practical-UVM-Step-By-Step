@@ -1,3 +1,4 @@
+`begin_keywords "1364-2001"
 /////////////////////////////////////////////////////////////////////
 ////                                                             ////
 ////  Top Level Test Bench                                       ////
@@ -2230,3 +2231,4 @@ end
 endtask
 
 endmodule
+`end_keywords

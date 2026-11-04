@@ -26,7 +26,7 @@ class wb_env_cfg extends uvm_object;
       // ToDo: add properties using macros here
 
    `uvm_object_utils_end
- function new(name = null) ;
+ function new(string name = "wb_env_cfg") ;
 	super.new(name);
  endfunction
   

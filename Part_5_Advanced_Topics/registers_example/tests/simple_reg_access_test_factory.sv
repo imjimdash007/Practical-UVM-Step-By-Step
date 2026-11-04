@@ -11,8 +11,7 @@ uvm_status_e status;
 uvm_reg_single_all_access_seq_resdb m_reg_access_seq;
 
 
-	uvm_coreservice_t cs = uvm_coreservice_t::get();
-	uvm_factory f = cs.get_factory();
+	uvm_factory f = uvm_factory::get();
 
   function new(string name, uvm_component parent);
     super.new(name, parent);
@@ -32,7 +31,6 @@ uvm_reg_single_all_access_seq_resdb m_reg_access_seq;
 	m_reg_access_seq = new("m_reg_access_seq");
 	m_reg_access_seq.regmodel = env.regmodel;
 	m_reg_access_seq.start(null);
-        m_reg_access_seq.wait_for_sequence_state(UVM_FINISHED);
 
 phase.phase_done.set_drain_time(this,2000);
 phase.drop_objection(this);
@@ -42,4 +40,3 @@ endtask
 endclass : simple_reg_access_test_factory
 
 `endif //TEST_FACTORY_SV
-

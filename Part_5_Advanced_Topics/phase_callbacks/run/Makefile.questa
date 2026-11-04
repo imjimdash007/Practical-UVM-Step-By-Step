@@ -1,0 +1,8 @@
+TOP_MODULE = work.wb_env_top_mod
+TEST ?= $(if $(UVM_TEST),$(UVM_TEST),wb_env_phase_cb_test)
+SRC_FILES = ../tests/wb_env_tb_mod.sv ../hdl/wb_env_top.sv ../hdl/dut.v
+INC_DIRS = +incdir+../include +incdir+../src +incdir+../env +incdir+../tests +incdir+../hdl
+VLOG_EXTRA = +incdir+$(QUESTA_BIN)/../verilog_src/uvm-1.1d/src
+RUN_TIME ?= 100us
+
+include ../../../scripts/questa.mk

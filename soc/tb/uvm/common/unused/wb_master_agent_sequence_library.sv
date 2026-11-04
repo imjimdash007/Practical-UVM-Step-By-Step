@@ -15,6 +15,7 @@
 typedef class wb_transaction;
 
 class wb_master_seqr_sequence_library extends uvm_sequence_library # (wb_transaction);
+   `uvm_object_utils(wb_master_seqr_sequence_library)
    `uvm_sequence_library_utils(wb_master_seqr_sequence_library)
 
    function new(string name = "simple_seq_lib");
@@ -56,7 +57,7 @@ class sequence_0 extends base_sequence;
    endtask
    virtual task pre_body();
       uvm_phase phase_ = get_starting_phase();
-      if (get_starting_phase!=null) begin
+      if (phase_ != null) begin
 	 `uvm_info(get_type_name(),
                    $sformatf("%s pre_body() raising %s objection",
                              get_sequence_path(),
@@ -69,7 +70,7 @@ class sequence_0 extends base_sequence;
    // the root sequence is complete. 
    virtual task post_body();
       uvm_phase phase_ = get_starting_phase();
-      if (get_starting_phase!=null) begin
+      if (phase_ != null) begin
 	 `uvm_info(get_type_name(),
                    $sformatf("%s post_body() dropping %s objection", get_sequence_path(), starting_phase.get_name()), UVM_MEDIUM);
 	 phase_.drop_objection(this);
@@ -97,4 +98,3 @@ class sequence_1 extends base_sequence;
       `uvm_do_with(req, {address == 7; kind == wb_transaction::READ;} ) 
    endtask
 endclass
-

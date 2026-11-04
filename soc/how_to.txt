@@ -1,0 +1,81 @@
+SoC simulation usage - Windows and Linux
+=======================================
+
+Requirements: GNU Make, a licensed Questa installation, and Git for safe
+cleanup. Run commands inside a block-level simulation directory listed below.
+Keep this tree inside the repository: makefiles include scripts/questa.mk.
+
+  make check
+  make comp
+  make run
+  make run SEED=123
+  make run TEST=your_uvm_test SEED=123
+  make run RUN_TIME=100us
+  make clean
+
+make run compiles before simulating. TEST is only meaningful for UVM benches.
+A bounded run reaching its time limit is a smoke test, not a completed pass.
+Check sim.log for the UVM summary and normal completion. compile.log contains
+compiler diagnostics. Warnings are not counted as errors.
+
+Questa discovery
+----------------
+QUESTA_BIN overrides automatic discovery. Otherwise, PATH is checked first,
+then QUESTA_HOME, MODEL_TECH, MGC_HOME and common installation locations.
+Paths containing spaces must be quoted as complete assignments:
+
+  Windows: make run "QUESTA_BIN=C:\questasim64_2024.1\win64"
+  Linux:   make run QUESTA_BIN=/tools/questa/bin
+
+UVM benches currently select the installation's ../uvm-1.2 library relative
+to QUESTA_BIN. For a different layout, explicitly pass UVM_LIB with a compatible
+precompiled UVM 1.2 library path/name. Real Linux simulation remains unverified;
+the shared helper's discovery and command flow were tested under WSL.
+
+Block-level entrypoints (relative to this folder)
+------------------------------------------------
+tb/uvm/ethernet/run       eth_transmit_event_sync_test
+tb/uvm/spi_ctrl/run       wb_spi_env_test
+tb/uvm/vga_lcd/run        vga_lcd_env_test
+tb/uvm/wb_conmax/run      wb_conmax_flat_seq_test
+
+tb/verilog_tb/ethernet
+tb/verilog_tb/gpio
+tb/verilog_tb/spi_ctrl
+tb/verilog_tb/uart16550
+tb/verilog_tb/usb
+tb/verilog_tb/vga_lcd
+tb/verilog_tb/wb_conmax
+
+Plain Verilog benches default to a 100us smoke run.
+The UVM SPI example also defaults to 100us; its saved run has no final UVM
+summary, so test completion remains unverified.
+
+Validation and remaining blockers
+----------------------------------
+The latest checked WB conmax UVM run completed normally at 535ns, with zero
+UVM warnings/errors/fatals and 17 simulator warnings. Saved Ethernet and VGA
+UVM runs also have zero UVM errors/fatals. This is not a full test/seed sweep.
+The non-USB Verilog benches have saved runs with zero simulator errors,
+but bounded smoke runs do not establish complete functional coverage.
+
+USB: run is blocked because the checked-in usb_phy and generic_fifo_sc_a
+modules are stubs. Supply real compatible implementations using:
+  make run "USB_IP_SOURCES=path/to/usb_phy.v path/to/generic_fifo_sc_a.v"
+The saved earlier USB log contains elaboration errors, not a passing run.
+
+Full SoC (this folder and rtl/top): run is blocked by the missing debug master
+implementation and legacy CPU/JTAG VPI integration. Use the block-level
+benches. Compile-only success does not establish a runnable full SoC.
+
+Legacy VPI/library utility makefiles remain unchanged; they are not portable
+Questa run entrypoints. Original converted VCS flows remain in Makefile.vcs
+and still require the original VCS environment.
+
+Cleanup
+-------
+make clean removes only untracked work, vsim.wlf, compile.log and sim.log.
+It preserves tracked files, sources, modelsim.ini and example transcripts.
+Save any untracked logs you want to retain before running make clean.
+Design-specific waveforms/recordings are not covered by the shared clean.
+Cleanup does not restore tracked result files changed by a simulation.

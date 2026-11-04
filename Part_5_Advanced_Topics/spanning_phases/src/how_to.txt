@@ -1,0 +1,3 @@
+The src/Makefile is a compatibility entrypoint that forwards make targets to
+../run, where the Questa Makefile and source lists live. See ../run/how_to.txt.
+The original src Makefile is preserved as Makefile.vcs.

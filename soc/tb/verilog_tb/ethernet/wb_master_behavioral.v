@@ -1,3 +1,4 @@
+`begin_keywords "1364-2001"
 //////////////////////////////////////////////////////////////////////
 ////                                                              ////
 ////  File name "wb_master_behavioral.v"                          ////
@@ -776,4 +777,4 @@ end //main
 endtask //wb_block_read
 
 endmodule
-
+`end_keywords

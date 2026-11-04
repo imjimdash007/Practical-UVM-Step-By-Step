@@ -18,7 +18,7 @@ class base_sequence extends uvm_sequence #(wb_transaction);
     super.new(name);
 
   endfunction:new
-  virtual task pre_body(); uvm_phase phase_=get_starting_phase();
+  virtual task pre_body(); uvm_phase phase_=starting_phase;
 
     if (phase_ != null)
       phase_.raise_objection(this);
@@ -26,7 +26,7 @@ class base_sequence extends uvm_sequence #(wb_transaction);
   virtual task post_body(); 
 
 
-	uvm_phase phase_=get_starting_phase();
+	uvm_phase phase_=starting_phase;
 
     if (phase_!= null)
       phase_.drop_objection(this);

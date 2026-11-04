@@ -25,7 +25,6 @@ uvm_status_e status;
 	value_w = 32'h12345678;
         seq.model = env.regmodel;
         seq.start(null);
-        seq.wait_for_sequence_state(UVM_FINISHED);
 
 phase.phase_done.set_drain_time(this,2000);
 phase.drop_objection(this);
@@ -36,4 +35,3 @@ endclass : reg_hw_reset_test
 
 
 `endif //TEST__SV1
-

@@ -1,0 +1,8 @@
+CoverageClosure non-UVM example
+
+Run `make check`, `make comp`, and `make run` here. This setup compiles the
+plain Verilog RTL testbench from ../rtl/verilog, whose top is work.test; it does
+not require or select a UVM test. The testbench includes tests.v and terminates
+with its own $finish. `make clean` requires Git and preserves all tracked
+outputs and example coverage data. The original VCS flow remains available as
+`make -f Makefile.vcs`.

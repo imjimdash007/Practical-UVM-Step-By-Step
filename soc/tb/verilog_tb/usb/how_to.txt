@@ -1,0 +1,16 @@
+USB Verilog simulation - blocked without external IP
+====================================================
+From this directory:
+  make check
+  make comp
+  make clean
+
+make run requires real usb_phy and generic_fifo_sc_a implementations.
+The checked-in modules are stubs; the saved earlier run has elaboration errors.
+With compatible sources available:
+  make run "USB_IP_SOURCES=path/to/usb_phy.v path/to/generic_fifo_sc_a.v"
+
+Default run: 100us. A time-limited run is not proof of a functional pass.
+See ../../../how_to.txt for discovery and details. Git is required for clean;
+tracked files are preserved, untracked compile.log and sim.log are removed.
+The original VCS flow remains in Makefile.vcs.
