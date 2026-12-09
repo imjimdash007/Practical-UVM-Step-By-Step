@@ -17,4 +17,5 @@ xsim.dir/
 *.wdb
 dfx_runtime.txt
 xsim_args.f
+xsim.covdb/
 
