@@ -109,7 +109,7 @@ class eth_base_pkt extends uvm_sequence_item;
       endfunction
 
       
-      virtual task CrcTable();
+      virtual function void CrcTable();
 	 integer i,j;
 	 bit [31:0] crc;
 	 
@@ -130,7 +130,7 @@ class eth_base_pkt extends uvm_sequence_item;
 		end
 	      Table[255 - i]                   = crc;
 	      end
-      endtask
+      endfunction
       
       virtual task calcCrc(bit [7:0] pkt);
 	 integer i;

@@ -67,7 +67,9 @@ class wb_slave extends uvm_driver # (wb_transaction);
       wait(send_to_get.triggered)
   	transaction = m_tr;
       m_tr = null;
+`ifndef VERILATOR
       send_to_get = null;
+`endif
    endtask: get
 
    function bit [63:0] read(bit [63:0] addr);

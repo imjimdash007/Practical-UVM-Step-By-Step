@@ -68,7 +68,9 @@ class wb_slave_mem_mam extends uvm_driver # (wb_transaction);
       wait(send_to_get.triggered)
   	transaction = m_tr;
       m_tr = null;
+`ifndef VERILATOR
       send_to_get = null;
+`endif
    endtask: get
 
    uvm_mem_mam_cfg memory_config;
