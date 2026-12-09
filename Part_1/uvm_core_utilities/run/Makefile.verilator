@@ -1,0 +1,128 @@
+# ==============================================================================
+# Verilator + UVM Makefile for Part_1/uvm_core_utilities
+# ==============================================================================
+# How to run (from Part_1/uvm_core_utilities/run):
+#
+#   1. From Windows PowerShell:
+#        make -f Makefile.verilator help
+#        make -f Makefile.verilator              # Compile & run copy_ex + compare_ex
+#        make -f Makefile.verilator run_copy     # Compile & run copy_ex.sv
+#        make -f Makefile.verilator run_compare  # Compile & run compare_ex.sv
+#        make -f Makefile.verilator clean        # Clean build artifacts
+#      (Or prefix with wsl: `wsl make -f Makefile.verilator run_copy`)
+#
+#   2. From WSL bash (/mnt/f/.../Part_1/uvm_core_utilities/run):
+#        make -f Makefile.verilator help
+#        make -f Makefile.verilator
+#        make -f Makefile.verilator run_copy
+#        make -f Makefile.verilator run_compare
+#        make -f Makefile.verilator clean
+#
+#   Optional overrides:
+#     OBJ_ROOT=obj_dir   (default: /tmp/verilator_part1 for fast WSL2 builds)
+#     CFLAGS=-O2         (default: -O0 for faster C++ compile)
+#     VERILATOR=/path/to/verilator
+#     UVM_HOME=/path/to/uvm-verilator/src
+# ==============================================================================
+
+ifeq ($(OS),Windows_NT)
+
+.PHONY: all FORCE
+
+Makefile.verilator: ;
+
+all:
+	@wsl -e make -f Makefile.verilator all
+
+%: FORCE
+	@wsl -e make -f Makefile.verilator $@
+
+FORCE:
+
+else
+
+UVM_HOME  ?= $(HOME)/tools/uvm-verilator/src
+VERILATOR ?= $(shell if [ -x "$(HOME)/tools/oss-cad-suite/bin/verilator" ]; then echo "$(HOME)/tools/oss-cad-suite/bin/verilator"; else echo "verilator"; fi)
+TOP       ?= top
+OBJ_ROOT  ?= /tmp/verilator_part1
+CFLAGS    ?= -O0
+JOBS      ?= $(shell nproc)
+
+VERILATOR_FLAGS = \
+	--binary \
+	-j $(JOBS) \
+	--timing \
+	-Wno-fatal \
+	-Wno-WIDTHTRUNC \
+	-Wno-WIDTHEXPAND \
+	-Wno-IGNOREDRETURN \
+	+incdir+$(UVM_HOME) \
+	+incdir+../src \
+	+define+UVM_NO_DPI \
+	+define+UVM_NO_DEPRECATED \
+	--top-module $(TOP) \
+	-CFLAGS "$(CFLAGS)"
+
+.PHONY: all compile_all run_all compile_copy run_copy compile_compare run_compare compile_packer run_packer compile_print run_print clean help
+
+all: run_all
+
+compile_all: compile_copy compile_compare
+
+run_all: run_copy run_compare
+
+help:
+	@echo "********************************************************************"
+	@echo "Verilator + UVM Makefile (WSL bash & Windows PowerShell)"
+	@echo ""
+	@echo "Usage (from WSL bash or PowerShell):"
+	@echo "  make -f Makefile.verilator [target]"
+	@echo "  wsl make -f Makefile.verilator [target]"
+	@echo ""
+	@echo "Supported targets (Verilator 5.055+ & uvm-verilator):"
+	@echo "  all             : Compile and run copy_ex and compare_ex"
+	@echo "  compile_all     : Compile copy_ex and compare_ex"
+	@echo "  run_all         : Run copy_ex and compare_ex"
+	@echo "  compile_copy    : Compile ../src/copy_ex.sv"
+	@echo "  run_copy        : Run copy_ex"
+	@echo "  compile_compare : Compile ../src/compare_ex.sv"
+	@echo "  run_compare     : Run compare_ex"
+	@echo "  clean           : Remove build artifacts in $(OBJ_ROOT)"
+	@echo ""
+	@echo "Experimental targets (require UVM 1.2 / wildcard AA fixes):"
+	@echo "  compile_packer / run_packer  (../src/new_packer.sv)"
+	@echo "  compile_print  / run_print   (../src/print.sv)"
+	@echo "********************************************************************"
+
+compile_copy:
+	@mkdir -p $(OBJ_ROOT)/copy
+	$(VERILATOR) $(VERILATOR_FLAGS) $(UVM_HOME)/uvm_pkg.sv ../src/copy_ex.sv -Mdir $(OBJ_ROOT)/copy -o $(OBJ_ROOT)/copy/Vcopy
+
+run_copy: compile_copy
+	$(OBJ_ROOT)/copy/Vcopy
+
+compile_compare:
+	@mkdir -p $(OBJ_ROOT)/compare
+	$(VERILATOR) $(VERILATOR_FLAGS) $(UVM_HOME)/uvm_pkg.sv ../src/compare_ex.sv -Mdir $(OBJ_ROOT)/compare -o $(OBJ_ROOT)/compare/Vcompare
+
+run_compare: compile_compare
+	$(OBJ_ROOT)/compare/Vcompare
+
+compile_packer:
+	@mkdir -p $(OBJ_ROOT)/packer
+	$(VERILATOR) $(VERILATOR_FLAGS) $(UVM_HOME)/uvm_pkg.sv ../src/new_packer.sv -Mdir $(OBJ_ROOT)/packer -o $(OBJ_ROOT)/packer/Vpacker
+
+run_packer: compile_packer
+	$(OBJ_ROOT)/packer/Vpacker
+
+compile_print:
+	@mkdir -p $(OBJ_ROOT)/print
+	$(VERILATOR) $(VERILATOR_FLAGS) $(UVM_HOME)/uvm_pkg.sv ../src/print.sv -Mdir $(OBJ_ROOT)/print -o $(OBJ_ROOT)/print/Vprint
+
+run_print: compile_print
+	$(OBJ_ROOT)/print/Vprint
+
+clean:
+	rm -rf $(OBJ_ROOT) obj_dir* *.log
+
+endif

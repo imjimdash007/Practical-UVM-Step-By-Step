@@ -1,0 +1,83 @@
+# ==============================================================================
+# Vivado XSim + UVM Makefile for Part_1/uvm_core_utilities (Windows PowerShell)
+# ==============================================================================
+# How to run (from Part_1/uvm_core_utilities/run in Windows PowerShell):
+#
+#   make -f Makefile.vivado help
+#   make -f Makefile.vivado              # Compile & run copy_ex + compare_ex
+#   make -f Makefile.vivado run_copy     # Compile & run copy_ex.sv
+#   make -f Makefile.vivado run_compare  # Compile & run compare_ex.sv
+#   make -f Makefile.vivado clean        # Clean XSim build/log artifacts
+#
+# Optional overrides:
+#   VIVADO_BIN=C:/Xilinx/2025.1/Vivado/bin
+# ==============================================================================
+
+VIVADO_BIN ?= C:/Xilinx/2025.1/Vivado/bin
+XVLOG      := "$(VIVADO_BIN)/xvlog.bat"
+XELAB      := "$(VIVADO_BIN)/xelab.bat"
+XSIM       := "$(VIVADO_BIN)/xsim.bat"
+
+XVLOG_FLAGS = -sv -L uvm -d UVM_NO_DEPRECATED -i ../src
+XELAB_FLAGS = -L uvm
+
+.PHONY: all compile_all run_all compile_copy run_copy compile_compare run_compare compile_packer run_packer compile_print run_print clean help
+
+all: run_all
+
+compile_all: compile_copy compile_compare
+
+run_all: run_copy run_compare
+
+help:
+	@echo "********************************************************************"
+	@echo "Vivado XSim + UVM Makefile (Windows PowerShell)"
+	@echo ""
+	@echo "Usage:"
+	@echo "  make -f Makefile.vivado [target]"
+	@echo ""
+	@echo "Supported targets (Vivado 2025.1 XSim):"
+	@echo "  all             : Compile and run copy_ex and compare_ex"
+	@echo "  compile_all     : Compile and elaborate copy_ex and compare_ex"
+	@echo "  run_all         : Run copy_ex and compare_ex"
+	@echo "  compile_copy    : Compile & elaborate ../src/copy_ex.sv"
+	@echo "  run_copy        : Run copy_ex"
+	@echo "  compile_compare : Compile & elaborate ../src/compare_ex.sv"
+	@echo "  run_compare     : Run compare_ex"
+	@echo "  clean           : Remove XSim artifacts (xsim.dir, *.jou, *.log, *.pb, *.wdb)"
+	@echo ""
+	@echo "Experimental targets (require uvm_macros.svh / wildcard AA fixes):"
+	@echo "  compile_packer / run_packer  (../src/new_packer.sv)"
+	@echo "  compile_print  / run_print   (../src/print.sv)"
+	@echo "********************************************************************"
+
+compile_copy:
+	$(XVLOG) $(XVLOG_FLAGS) ../src/copy_ex.sv
+	$(XELAB) $(XELAB_FLAGS) top -s sim_copy
+
+run_copy: compile_copy
+	$(XSIM) sim_copy -runall
+
+compile_compare:
+	$(XVLOG) $(XVLOG_FLAGS) ../src/compare_ex.sv
+	$(XELAB) $(XELAB_FLAGS) top -s sim_compare
+
+run_compare: compile_compare
+	$(XSIM) sim_compare -runall
+
+compile_packer:
+	$(XVLOG) $(XVLOG_FLAGS) ../src/new_packer.sv
+	$(XELAB) $(XELAB_FLAGS) top -s sim_packer
+
+run_packer: compile_packer
+	$(XSIM) sim_packer -runall
+
+compile_print:
+	$(XVLOG) $(XVLOG_FLAGS) ../src/print.sv
+	$(XELAB) $(XELAB_FLAGS) top -s sim_print
+
+run_print: compile_print
+	$(XSIM) sim_print -runall
+
+clean:
+	@powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb, dfx_runtime.txt; exit 0"
