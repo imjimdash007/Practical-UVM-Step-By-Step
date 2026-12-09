@@ -21,6 +21,7 @@
 
 module wb_conmax_env_tb_mod;
 
+   `include "uvm_macros.svh"
    import uvm_pkg::*;
 
  `include "wb_conmax_env_inc.sv"

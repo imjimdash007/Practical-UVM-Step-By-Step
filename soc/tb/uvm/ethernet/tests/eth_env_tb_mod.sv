@@ -19,6 +19,7 @@
  `include "mstr_slv_intfs.incl"
 
 module eth_blk_env_tb_mod;
+   `include "uvm_macros.svh"
    import uvm_pkg::*;
    typedef virtual mii_if mii_intf;
    typedef virtual wb_master_if mast_if;

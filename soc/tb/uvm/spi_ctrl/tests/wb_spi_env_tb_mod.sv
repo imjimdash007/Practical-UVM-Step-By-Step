@@ -20,6 +20,7 @@
  `include "mstr_slv_intfs.incl"
 module wb_spi_env_tb_mod;
 
+   `include "uvm_macros.svh"
    import uvm_pkg::*;
 
  `include "wb_spi_env_ral_env.sv"

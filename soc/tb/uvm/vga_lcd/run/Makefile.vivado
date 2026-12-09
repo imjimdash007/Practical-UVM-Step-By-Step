@@ -38,7 +38,8 @@ comp:
 	$(XELAB) $(XELAB_FLAGS) $(TOP) -s $(SNAPSHOT)
 
 run: comp
-	$(XSIM) $(SNAPSHOT) -runall -testplusarg "UVM_TESTNAME=$(UVM_TEST)" -testplusarg "UVM_VERBOSITY=UVM_LOW"
+	@powershell -NoProfile -Command "Set-Content -NoNewline -Path xsim_args.f -Value '-testplusarg UVM_TESTNAME=$(UVM_TEST) -testplusarg UVM_VERBOSITY=UVM_LOW'"
+	$(XSIM) $(SNAPSHOT) -runall -f xsim_args.f
 
 clean:
-	@powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb, dfx_runtime.txt; exit 0"
+	@powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb, dfx_runtime.txt, xsim_args.f; exit 0"

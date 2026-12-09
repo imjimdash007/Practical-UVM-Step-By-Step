@@ -19,6 +19,7 @@
   `include "vga_lcd_test_pkg.sv"
 module vga_lcd_env_tb_mod;
 
+   `include "uvm_macros.svh"
    import uvm_pkg::*;
   `include "vga_lcd_env.sv"
 
