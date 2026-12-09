@@ -12,3 +12,9 @@ proof that all UVM phases or checks completed.
 See ../../../../how_to.txt for Windows/Linux discovery and overrides.
 Git is required for clean; tracked files are preserved, untracked logs removed.
 The original VCS flow remains in Makefile.vcs.
+
+
+Verilator (WSL / PowerShell) & Vivado XSim (PowerShell):
+  make -f Makefile.verilator [all|comp|run|clean|help]
+  make -f Makefile.vivado    [all|comp|run|clean|help]
+(Note: xvlog reports missing uvm_macros.svh include in ../../common/wb_master_mon.sv.)

@@ -1,0 +1,24 @@
+Part 2 - Putting it all Together: Running with Verilator & Vivado XSim
+========================================================================
+
+1. Verilator + UVM (WSL Ubuntu 24.04 bash or Windows PowerShell)
+----------------------------------------------------------------
+From this directory (Part_2-Putting_it_all_Together/run):
+  make -f Makefile.verilator help
+  make -f Makefile.verilator           # Compile & run wb_env_test
+  make -f Makefile.verilator comp      # Compile only
+  make -f Makefile.verilator run       # Run simulation
+  make -f Makefile.verilator clean     # Remove /tmp/verilator_part2 artifacts
+
+2. Vivado XSim + UVM (Windows PowerShell)
+-----------------------------------------
+From this directory (Part_2-Putting_it_all_Together/run):
+  make -f Makefile.vivado help
+  make -f Makefile.vivado              # Compile, elaborate & run wb_env_test
+  make -f Makefile.vivado comp         # Compile & elaborate only
+  make -f Makefile.vivado run          # Run simulation
+  make -f Makefile.vivado clean        # Remove xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb
+
+Note:
+  - Both Verilator and Vivado XSim report SEQ_ARB_STRICT_FIFO is undeclared in
+    ../src/wb_slave_seqr.sv (UVM 1.0/1.1 name; UVM 1.2/2020 uses UVM_SEQ_ARB_STRICT_FIFO).

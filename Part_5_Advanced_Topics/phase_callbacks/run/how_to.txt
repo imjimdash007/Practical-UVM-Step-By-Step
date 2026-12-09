@@ -6,3 +6,8 @@ UVM_TEST=. RUN_TIME defaults to 100us because the HDL clock process is
 continuous; override the bound if a selected test needs longer. `make clean`
 requires Git and preserves tracked outputs. The original VCS flow remains
 available as `make -f Makefile.vcs`.
+
+
+Verilator (WSL / PowerShell) & Vivado XSim (PowerShell):
+  make -f Makefile.verilator [all|comp|run|clean|help]
+  make -f Makefile.vivado    [all|comp|run|clean|help]

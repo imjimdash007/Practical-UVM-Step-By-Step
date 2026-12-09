@@ -1,0 +1,100 @@
+# ==============================================================================
+# Verilator + UVM Makefile for Part_2-Putting_it_all_Together
+# ==============================================================================
+# How to run (from Part_2-Putting_it_all_Together/run):
+#
+#   1. From Windows PowerShell:
+#        make -f Makefile.verilator help
+#        make -f Makefile.verilator           # Compile & run wb_env_test
+#        make -f Makefile.verilator comp      # Compile only
+#        make -f Makefile.verilator run       # Run simulation
+#        make -f Makefile.verilator clean     # Clean build artifacts
+#      (Or prefix with wsl: `wsl make -f Makefile.verilator`)
+#
+#   2. From WSL bash (/mnt/f/.../Part_2-Putting_it_all_Together/run):
+#        make -f Makefile.verilator
+#        make -f Makefile.verilator UVM_TEST=wb_env_test
+#        make -f Makefile.verilator clean
+#
+#   Optional overrides:
+#     UVM_TEST=wb_env_test
+#     OBJ_ROOT=obj_dir   (default: /tmp/verilator_part2 for fast WSL2 builds)
+#     CFLAGS=-O2         (default: -O0 for faster C++ compile)
+#     VERILATOR=/path/to/verilator
+#     UVM_HOME=/path/to/uvm-verilator/src
+# ==============================================================================
+
+ifeq ($(OS),Windows_NT)
+
+.PHONY: all FORCE
+Makefile.verilator: ;
+
+all:
+	@wsl -e make -f Makefile.verilator all
+
+%: FORCE
+	@wsl -e make -f Makefile.verilator $@
+
+FORCE:
+
+else
+
+UVM_HOME  ?= $(HOME)/tools/uvm-verilator/src
+VERILATOR ?= $(shell if [ -x "$(HOME)/tools/oss-cad-suite/bin/verilator" ]; then echo "$(HOME)/tools/oss-cad-suite/bin/verilator"; else echo "verilator"; fi)
+TOP       ?= wb_env_top_mod
+UVM_TEST  ?= wb_env_test
+OBJ_ROOT  ?= /tmp/verilator_part2
+CFLAGS    ?= -O0
+JOBS      ?= $(shell nproc)
+
+INCL = \
+	+incdir+$(UVM_HOME) \
+	+incdir+../include \
+	+incdir+../src \
+	+incdir+../env \
+	+incdir+../tests \
+	+incdir+../hdl
+
+VERILATOR_FLAGS = \
+	--binary \
+	-j $(JOBS) \
+	--timing \
+	-Wno-fatal \
+	-Wno-WIDTHTRUNC \
+	-Wno-WIDTHEXPAND \
+	-Wno-IGNOREDRETURN \
+	$(INCL) \
+	+define+UVM_NO_DPI \
+	+define+UVM_NO_DEPRECATED \
+	+define+UVM_OBJECT_MUST_HAVE_CONSTRUCTOR \
+	--top-module $(TOP) \
+	-CFLAGS "$(CFLAGS)"
+
+SRCS = \
+	$(UVM_HOME)/uvm_pkg.sv \
+	../tests/wb_env_tb_mod.sv \
+	../hdl/wb_env_top.sv \
+	../hdl/dut2.sv
+
+.PHONY: all comp run clean help
+
+all: run
+
+help:
+	@echo "********************************************************************"
+	@echo "Verilator + UVM Makefile - Part_2 (WSL bash & Windows PowerShell)"
+	@echo "  make -f Makefile.verilator [all|comp|run|clean|help]"
+	@echo "  UVM_TEST=$(UVM_TEST)"
+	@echo "********************************************************************"
+
+comp:
+	@mkdir -p $(OBJ_ROOT)
+	$(VERILATOR) $(VERILATOR_FLAGS) $(SRCS) -Mdir $(OBJ_ROOT) -o $(OBJ_ROOT)/V$(TOP)
+
+run: comp
+	$(OBJ_ROOT)/V$(TOP) +UVM_TESTNAME=$(UVM_TEST)
+
+clean:
+	rm -rf $(OBJ_ROOT) obj_dir* *.log
+
+endif

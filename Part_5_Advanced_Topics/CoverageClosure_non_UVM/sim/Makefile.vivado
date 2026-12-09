@@ -1,0 +1,67 @@
+# ==============================================================================
+# Vivado XSim + UVM Makefile for Part_5/CoverageClosure_non_UVM
+# ==============================================================================
+# How to run (from Part_5_Advanced_Topics/CoverageClosure_non_UVM/sim):
+#   make -f Makefile.vivado [all|comp|run|clean|help]   (Windows PowerShell)
+# ==============================================================================
+
+VIVADO_BIN ?= C:/Xilinx/2025.1/Vivado/bin
+XVLOG      := "$(VIVADO_BIN)/xvlog.bat"
+XELAB      := "$(VIVADO_BIN)/xelab.bat"
+XSIM       := "$(VIVADO_BIN)/xsim.bat"
+
+TOP        ?= test
+UVM_TEST   ?= wb_dma_env_test
+SNAPSHOT   ?= sim_wb_dma
+
+DUT_SRC_DIR = ../rtl/verilog
+TB_SRC_DIR  = ../bench/verilog
+
+DUT_SRCS = \
+	$(DUT_SRC_DIR)/wb_dma_ch_pri_enc.v \
+	$(DUT_SRC_DIR)/wb_dma_ch_arb.v \
+	$(DUT_SRC_DIR)/wb_dma_pri_enc_sub.v \
+	$(DUT_SRC_DIR)/wb_dma_ch_sel.v \
+	$(DUT_SRC_DIR)/wb_dma_top.v \
+	$(DUT_SRC_DIR)/wb_dma_ch_rf.v \
+	$(DUT_SRC_DIR)/wb_dma_rf.v \
+	$(DUT_SRC_DIR)/wb_dma_wb_if.v \
+	$(DUT_SRC_DIR)/wb_dma_wb_mast.v \
+	$(DUT_SRC_DIR)/wb_dma_wb_slv.v \
+	$(DUT_SRC_DIR)/wb_dma_de.v \
+	$(DUT_SRC_DIR)/wb_dma_inc30r.v
+
+TB_SRCS = \
+	$(TB_SRC_DIR)/test_bench_top.sv \
+	$(TB_SRC_DIR)/wb_slv_model.v \
+	$(TB_SRC_DIR)/wb_mast_model.v
+
+INCL = \
+	-i $(DUT_SRC_DIR) \
+	-i $(TB_SRC_DIR) \
+	-i ../bench/common \
+	-i ../bench/wb_dma_uvm/src \
+	-i ../bench/wb_dma_uvm/tests \
+	-i ../bench/wb_dma_uvm/env \
+	-i ../bench/wb_dma_uvm/include
+
+XVLOG_FLAGS = -sv -L uvm -d UVM_NO_DEPRECATED $(INCL)
+XELAB_FLAGS = -L uvm -timescale 1ns/1ps
+
+.PHONY: all comp run clean help
+
+all: run
+
+help:
+	@echo "Vivado XSim + UVM Makefile - CoverageClosure_non_UVM"
+	@echo "  make -f Makefile.vivado [all|comp|run|clean|help]"
+
+comp:
+	$(XVLOG) $(XVLOG_FLAGS) $(DUT_SRCS) $(TB_SRCS)
+	$(XELAB) $(XELAB_FLAGS) $(TOP) -s $(SNAPSHOT)
+
+run: comp
+	$(XSIM) $(SNAPSHOT) -runall -testplusarg "UVM_TESTNAME=$(UVM_TEST)" -testplusarg "UVM_VERBOSITY=UVM_HIGH"
+
+clean:
+	@powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb, dfx_runtime.txt; exit 0"

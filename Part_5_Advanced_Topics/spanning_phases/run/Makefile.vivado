@@ -1,0 +1,39 @@
+# ==============================================================================
+# Vivado XSim + UVM Makefile for Part_5/spanning_phases
+# ==============================================================================
+# How to run (from Part_5_Advanced_Topics/spanning_phases/run):
+#   make -f Makefile.vivado [all|comp|run|clean|help]   (Windows PowerShell)
+# ==============================================================================
+
+VIVADO_BIN ?= C:/Xilinx/2025.1/Vivado/bin
+XVLOG      := "$(VIVADO_BIN)/xvlog.bat"
+XELAB      := "$(VIVADO_BIN)/xelab.bat"
+XSIM       := "$(VIVADO_BIN)/xsim.bat"
+
+TOP        ?= wb_env_top_mod
+UVM_TEST   ?= wb_env_test
+SNAPSHOT   ?= sim_spanning
+
+INCL        = -i ../include -i ../src -i ../env -i ../tests -i ../hdl
+XVLOG_FLAGS = -sv -L uvm -d UVM_NO_DEPRECATED -d UVM_OBJECT_MUST_HAVE_CONSTRUCTOR $(INCL)
+XELAB_FLAGS = -L uvm
+
+SRCS = ../tests/wb_env_tb_mod.sv ../hdl/wb_env_top.sv ../hdl/dut.v
+
+.PHONY: all comp run clean help
+
+all: run
+
+help:
+	@echo "Vivado XSim + UVM Makefile - spanning_phases"
+	@echo "  make -f Makefile.vivado [all|comp|run|clean|help]"
+
+comp:
+	$(XVLOG) $(XVLOG_FLAGS) $(SRCS)
+	$(XELAB) $(XELAB_FLAGS) $(TOP) -s $(SNAPSHOT)
+
+run: comp
+	$(XSIM) $(SNAPSHOT) -runall -testplusarg "UVM_TESTNAME=$(UVM_TEST)"
+
+clean:
+	@powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb, dfx_runtime.txt; exit 0"

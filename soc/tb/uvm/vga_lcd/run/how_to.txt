@@ -11,3 +11,8 @@ compile.log and sim.log hold diagnostics. Check normal completion and the
 UVM error/fatal summary; reaching a time limit alone is not a test pass.
 Git is required for clean; tracked files are preserved, untracked logs removed.
 The original VCS flow remains in Makefile.vcs.
+
+
+Verilator (WSL / PowerShell) & Vivado XSim (PowerShell):
+  make -f Makefile.verilator [all|comp|run|clean|help]
+  make -f Makefile.vivado    [all|comp|run|clean|help]

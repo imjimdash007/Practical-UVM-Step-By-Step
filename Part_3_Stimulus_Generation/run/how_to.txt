@@ -100,3 +100,18 @@ If multiple installations exist, use QUESTA_BIN to select one explicitly.
 License errors must be resolved using your site's Questa license setup.
 The makefile detects an existing installation; it does not install Questa
 or configure licenses. VCS_HOME is not required for the Questa flow.
+
+
+Running with Verilator (WSL / PowerShell) and Vivado XSim (PowerShell)
+----------------------------------------------------------------------
+Verilator (WSL bash or Windows PowerShell):
+  make -f Makefile.verilator help
+  make -f Makefile.verilator           # Compile & run wb_env_test
+  make -f Makefile.verilator comp      # Compile only
+  make -f Makefile.verilator clean     # Clean /tmp/verilator_part3 artifacts
+
+Vivado XSim (Windows PowerShell):
+  make -f Makefile.vivado help
+  make -f Makefile.vivado              # Compile, elaborate & run wb_env_test
+  make -f Makefile.vivado comp         # Compile & elaborate only
+  make -f Makefile.vivado clean        # Clean xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb

@@ -55,3 +55,19 @@ Run `make check`, then `make comp` and `make run` in each entrypoint on the
 target host. Any remaining compile or simulation issues are recorded with the
 completion report; a configured Makefile alone is not evidence of a passing
 run.
+
+
+Verilator and Vivado XSim flows
+-------------------------------
+Each Part 5 simulation directory (config_db_regular_expressions/run,
+CoverageClosure_non_UVM/sim, phase_callbacks/run, registers_example/run,
+spanning_phases/run, uvm_reactive_seq_slave/run) also includes:
+
+  - Makefile.verilator : Runs in WSL bash or Windows PowerShell (forwards via wsl)
+      make -f Makefile.verilator [all|comp|run|clean|help]
+
+  - Makefile.vivado    : Runs in Windows PowerShell using Vivado 2025.1 XSim
+      make -f Makefile.vivado [all|comp|run|clean|help]
+
+Note: config_db_regular_expressions is verified end-to-end on Vivado 2025.1
+XSim (UVM_ERROR: 0, UVM_FATAL: 0). See each subfolder's how_to.txt for details.

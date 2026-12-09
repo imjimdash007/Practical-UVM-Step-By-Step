@@ -1,0 +1,35 @@
+Part 1 - uvm_core_utilities: Running with Verilator & Vivado XSim
+====================================================================
+
+1. Verilator + UVM (WSL Ubuntu 24.04 bash or Windows PowerShell)
+----------------------------------------------------------------
+Prerequisites (WSL):
+  - Verilator >= 5.052 (default: ~/tools/oss-cad-suite/bin/verilator)
+  - uvm-verilator      (default: ~/tools/uvm-verilator/src)
+
+From this directory (Part_1/uvm_core_utilities/run):
+  make -f Makefile.verilator help
+  make -f Makefile.verilator              # Compile & run copy_ex and compare_ex
+  make -f Makefile.verilator run_copy     # Compile & run ../src/copy_ex.sv
+  make -f Makefile.verilator run_compare  # Compile & run ../src/compare_ex.sv
+  make -f Makefile.verilator clean        # Remove /tmp/verilator_part1 artifacts
+
+Optional overrides:
+  OBJ_ROOT=obj_dir  CFLAGS=-O2  VERILATOR=/path/to/verilator  UVM_HOME=/path/to/src
+
+2. Vivado XSim + UVM (Windows PowerShell)
+-----------------------------------------
+Prerequisites:
+  - Vivado 2025.1 (default: C:/Xilinx/2025.1/Vivado/bin)
+  - GNU Make on Windows
+
+From this directory (Part_1/uvm_core_utilities/run):
+  make -f Makefile.vivado help
+  make -f Makefile.vivado                 # Compile & run copy_ex and compare_ex
+  make -f Makefile.vivado run_copy        # Compile & run ../src/copy_ex.sv
+  make -f Makefile.vivado run_compare     # Compile & run ../src/compare_ex.sv
+  make -f Makefile.vivado clean           # Remove xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb
+
+Notes:
+  - copy_ex.sv and compare_ex.sv are verified on both Verilator 5.055 and Vivado 2025.1 XSim.
+  - new_packer.sv and print.sv are experimental targets (require UVM 1.2 / wildcard AA fixes).

@@ -1,0 +1,80 @@
+# ==============================================================================
+# Verilator + UVM Makefile for soc/tb/uvm/ethernet
+# ==============================================================================
+# How to run (from soc/tb/uvm/ethernet/run):
+#   make -f Makefile.verilator [all|comp|run|clean|help]   (PowerShell or WSL)
+# ==============================================================================
+
+ifeq ($(OS),Windows_NT)
+
+.PHONY: all FORCE
+Makefile.verilator: ;
+
+all:
+	@wsl -e make -f Makefile.verilator all
+
+%: FORCE
+	@wsl -e make -f Makefile.verilator $@
+
+FORCE:
+
+else
+
+export ROOT ?= ../../../..
+UVM_HOME    ?= $(HOME)/tools/uvm-verilator/src
+VERILATOR   ?= $(shell if [ -x "$(HOME)/tools/oss-cad-suite/bin/verilator" ]; then echo "$(HOME)/tools/oss-cad-suite/bin/verilator"; else echo "verilator"; fi)
+TOP         ?= eth_env_top
+UVM_TEST    ?= eth_transmit_event_sync_test
+OBJ_ROOT    ?= /tmp/verilator_soc_ethernet
+CFLAGS      ?= -O0
+JOBS        ?= $(shell nproc)
+
+INCL = \
+	+incdir+$(UVM_HOME) \
+	+incdir+../include \
+	+incdir+../src \
+	+incdir+../env \
+	+incdir+../tests \
+	+incdir+../hdl \
+	+incdir+../../common \
+	+incdir+$(ROOT)/rtl/ethernet \
+	+incdir+$(ROOT)/rtl/common \
+	+incdir+$(ROOT)/rtl/include
+
+VERILATOR_FLAGS = \
+	--binary \
+	-j $(JOBS) \
+	--timing \
+	-Wno-fatal \
+	-Wno-WIDTHTRUNC \
+	-Wno-WIDTHEXPAND \
+	-Wno-IGNOREDRETURN \
+	$(INCL) \
+	+define+UVM_NO_DPI \
+	+define+UVM_NO_DEPRECATED \
+	--top-module $(TOP) \
+	-CFLAGS "$(CFLAGS)" \
+	-f $(ROOT)/rtl/ethernet/filelist
+
+SRCS = $(UVM_HOME)/uvm_pkg.sv ../tests/eth_env_tb_mod.sv ../hdl/eth_env_top.sv
+
+.PHONY: all comp run clean help
+
+all: run
+
+help:
+	@echo "Verilator + UVM Makefile - soc/tb/uvm/ethernet"
+	@echo "  make -f Makefile.verilator [all|comp|run|clean|help]"
+	@echo "  UVM_TEST=$(UVM_TEST)"
+
+comp:
+	@mkdir -p $(OBJ_ROOT)
+	$(VERILATOR) $(VERILATOR_FLAGS) $(SRCS) -Mdir $(OBJ_ROOT) -o $(OBJ_ROOT)/V$(TOP)
+
+run: comp
+	$(OBJ_ROOT)/V$(TOP) +UVM_TESTNAME=$(UVM_TEST)
+
+clean:
+	rm -rf $(OBJ_ROOT) obj_dir* *.log
+
+endif

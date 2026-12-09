@@ -7,3 +7,8 @@ clock. The checked-in env/ral_simple_ral_env.sv model is compiled as part of
 the testbench includes; no ralgen step is required. `make clean` requires Git
 and preserves tracked outputs. The original VCS flow remains available as
 `make -f Makefile.vcs`.
+
+
+Verilator (WSL / PowerShell) & Vivado XSim (PowerShell):
+  make -f Makefile.verilator [all|comp|run|clean|help]
+  make -f Makefile.vivado    [all|comp|run|clean|help]

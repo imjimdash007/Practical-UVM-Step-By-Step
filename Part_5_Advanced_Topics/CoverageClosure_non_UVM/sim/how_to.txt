@@ -6,3 +6,8 @@ not require or select a UVM test. The testbench includes tests.v and terminates
 with its own $finish. `make clean` requires Git and preserves all tracked
 outputs and example coverage data. The original VCS flow remains available as
 `make -f Makefile.vcs`.
+
+
+Verilator (WSL / PowerShell) & Vivado XSim (PowerShell):
+  make -f Makefile.verilator [all|comp|run|clean|help]
+  make -f Makefile.vivado    [all|comp|run|clean|help]

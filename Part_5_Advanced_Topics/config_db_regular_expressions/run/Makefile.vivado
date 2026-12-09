@@ -1,0 +1,35 @@
+# ==============================================================================
+# Vivado XSim + UVM Makefile for Part_5/config_db_regular_expressions
+# ==============================================================================
+# How to run (from Part_5_Advanced_Topics/config_db_regular_expressions/run):
+#   make -f Makefile.vivado [all|comp|run|clean|help]   (Windows PowerShell)
+# ==============================================================================
+
+VIVADO_BIN ?= C:/Xilinx/2025.1/Vivado/bin
+XVLOG      := "$(VIVADO_BIN)/xvlog.bat"
+XELAB      := "$(VIVADO_BIN)/xelab.bat"
+XSIM       := "$(VIVADO_BIN)/xsim.bat"
+
+TOP        ?= top
+SNAPSHOT   ?= sim_config_db
+
+XVLOG_FLAGS = -sv -L uvm -d UVM_NO_DEPRECATED -i ../src
+XELAB_FLAGS = -L uvm
+
+.PHONY: all comp run clean help
+
+all: run
+
+help:
+	@echo "Vivado XSim + UVM Makefile - config_db_regular_expressions"
+	@echo "  make -f Makefile.vivado [all|comp|run|clean|help]"
+
+comp:
+	$(XVLOG) $(XVLOG_FLAGS) ../src/top.sv
+	$(XELAB) $(XELAB_FLAGS) $(TOP) -s $(SNAPSHOT)
+
+run: comp
+	$(XSIM) $(SNAPSHOT) -runall -testplusarg "UVM_NO_RELNOTES"
+
+clean:
+	@powershell -NoProfile -Command "Remove-Item -Recurse -Force -ErrorAction SilentlyContinue xsim.dir, .Xil, *.jou, *.log, *.pb, *.wdb, dfx_runtime.txt; exit 0"

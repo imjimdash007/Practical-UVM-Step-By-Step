@@ -1,0 +1,65 @@
+# ==============================================================================
+# Verilator + UVM Makefile for Part_5/config_db_regular_expressions
+# ==============================================================================
+# How to run (from Part_5_Advanced_Topics/config_db_regular_expressions/run):
+#   make -f Makefile.verilator [all|comp|run|clean|help]   (PowerShell or WSL)
+# ==============================================================================
+
+ifeq ($(OS),Windows_NT)
+
+.PHONY: all FORCE
+Makefile.verilator: ;
+
+all:
+	@wsl -e make -f Makefile.verilator all
+
+%: FORCE
+	@wsl -e make -f Makefile.verilator $@
+
+FORCE:
+
+else
+
+UVM_HOME  ?= $(HOME)/tools/uvm-verilator/src
+VERILATOR ?= $(shell if [ -x "$(HOME)/tools/oss-cad-suite/bin/verilator" ]; then echo "$(HOME)/tools/oss-cad-suite/bin/verilator"; else echo "verilator"; fi)
+TOP       ?= top
+OBJ_ROOT  ?= /tmp/verilator_part5_config_db
+CFLAGS    ?= -O0
+JOBS      ?= $(shell nproc)
+
+VERILATOR_FLAGS = \
+	--binary \
+	-j $(JOBS) \
+	--timing \
+	-Wno-fatal \
+	-Wno-WIDTHTRUNC \
+	-Wno-WIDTHEXPAND \
+	-Wno-IGNOREDRETURN \
+	+incdir+$(UVM_HOME) \
+	+incdir+../src \
+	+define+UVM_NO_DPI \
+	+define+UVM_NO_DEPRECATED \
+	--top-module $(TOP) \
+	-CFLAGS "$(CFLAGS)"
+
+SRCS = $(UVM_HOME)/uvm_pkg.sv ../src/top.sv
+
+.PHONY: all comp run clean help
+
+all: run
+
+help:
+	@echo "Verilator + UVM Makefile - config_db_regular_expressions"
+	@echo "  make -f Makefile.verilator [all|comp|run|clean|help]"
+
+comp:
+	@mkdir -p $(OBJ_ROOT)
+	$(VERILATOR) $(VERILATOR_FLAGS) $(SRCS) -Mdir $(OBJ_ROOT) -o $(OBJ_ROOT)/V$(TOP)
+
+run: comp
+	$(OBJ_ROOT)/V$(TOP) +UVM_NO_RELNOTES
+
+clean:
+	rm -rf $(OBJ_ROOT) obj_dir* *.log
+
+endif

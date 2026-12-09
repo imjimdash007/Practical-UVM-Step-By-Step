@@ -1,0 +1,67 @@
+# ==============================================================================
+# Verilator + UVM Makefile for Part_5/registers_example
+# ==============================================================================
+# How to run (from Part_5_Advanced_Topics/registers_example/run):
+#   make -f Makefile.verilator [all|comp|run|clean|help]   (PowerShell or WSL)
+# ==============================================================================
+
+ifeq ($(OS),Windows_NT)
+
+.PHONY: all FORCE
+Makefile.verilator: ;
+
+all:
+	@wsl -e make -f Makefile.verilator all
+
+%: FORCE
+	@wsl -e make -f Makefile.verilator $@
+
+FORCE:
+
+else
+
+UVM_HOME  ?= $(HOME)/tools/uvm-verilator/src
+VERILATOR ?= $(shell if [ -x "$(HOME)/tools/oss-cad-suite/bin/verilator" ]; then echo "$(HOME)/tools/oss-cad-suite/bin/verilator"; else echo "verilator"; fi)
+TOP       ?= simple_ral_env_top
+UVM_TEST  ?= simple_reg_access_test_resdb
+OBJ_ROOT  ?= /tmp/verilator_part5_ral
+CFLAGS    ?= -O0
+JOBS      ?= $(shell nproc)
+
+INCL = +incdir+$(UVM_HOME) +incdir+../include +incdir+../src +incdir+../env +incdir+../tests +incdir+../hdl
+
+VERILATOR_FLAGS = \
+	--binary \
+	-j $(JOBS) \
+	--timing \
+	-Wno-fatal \
+	-Wno-WIDTHTRUNC \
+	-Wno-WIDTHEXPAND \
+	-Wno-IGNOREDRETURN \
+	$(INCL) \
+	+define+UVM_NO_DPI \
+	+define+UVM_NO_DEPRECATED \
+	--top-module $(TOP) \
+	-CFLAGS "$(CFLAGS)"
+
+SRCS = $(UVM_HOME)/uvm_pkg.sv ../tests/simple_ral_env_tb_mod.sv ../hdl/simple_ral_env_top.sv
+
+.PHONY: all comp run clean help
+
+all: run
+
+help:
+	@echo "Verilator + UVM Makefile - registers_example"
+	@echo "  make -f Makefile.verilator [all|comp|run|clean|help]"
+
+comp:
+	@mkdir -p $(OBJ_ROOT)
+	$(VERILATOR) $(VERILATOR_FLAGS) $(SRCS) -Mdir $(OBJ_ROOT) -o $(OBJ_ROOT)/V$(TOP)
+
+run: comp
+	$(OBJ_ROOT)/V$(TOP) +UVM_TESTNAME=$(UVM_TEST)
+
+clean:
+	rm -rf $(OBJ_ROOT) obj_dir* *.log
+
+endif

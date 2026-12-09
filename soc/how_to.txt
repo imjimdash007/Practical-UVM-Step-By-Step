@@ -79,3 +79,17 @@ It preserves tracked files, sources, modelsim.ini and example transcripts.
 Save any untracked logs you want to retain before running make clean.
 Design-specific waveforms/recordings are not covered by the shared clean.
 Cleanup does not restore tracked result files changed by a simulation.
+
+
+Verilator and Vivado XSim flows (tb/uvm/*)
+------------------------------------------
+Each UVM block-level directory (tb/uvm/ethernet/run, tb/uvm/spi_ctrl/run,
+tb/uvm/vga_lcd/run, tb/uvm/wb_conmax/run) includes:
+
+  - Makefile.verilator : Runs in WSL bash or Windows PowerShell (forwards via wsl)
+      make -f Makefile.verilator [all|comp|run|clean|help]
+
+  - Makefile.vivado    : Runs in Windows PowerShell using Vivado 2025.1 XSim
+      make -f Makefile.vivado [all|comp|run|clean|help]
+
+Note: Both Makefiles set ROOT=../../../.. so ${ROOT}/rtl/... filelists resolve.
