@@ -22,7 +22,7 @@ INCL = \
 XVLOG_FLAGS = -sv -L uvm -d UVM_NO_DEPRECATED $(INCL) -f $(ROOT)/rtl/spi_ctrl/filelist
 XELAB_FLAGS = -L uvm -timescale 1ns/1ps
 
-SRCS = ../tests/wb_spi_env_tb_mod.sv ../hdl/wb_spi_env_top.sv
+SRCS = ../tests/wb_spi_env_tb_mod.sv ../hdl/wb_spi_env_top.sv ../hdl/spi_wrap_top.sv
 
 .PHONY: all comp run clean help
 

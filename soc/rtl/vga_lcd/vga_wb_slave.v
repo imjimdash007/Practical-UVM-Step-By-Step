@@ -229,8 +229,13 @@ module vga_wb_slave(
 	assign reg_acc  = ~CLUT_ADR & acc & acc32;
 	assign reg_wacc =  reg_acc & we_i;
 
+`ifdef VERILATOR
+	assign cc0_acc  = (REG_ADR[7:3] == 5'b00010) & acc & acc32;
+	assign cc1_acc  = (REG_ADR[7:3] == 5'b00100) & acc & acc32;
+`else
 	assign cc0_acc  = (REG_ADR == CCR0_ADR) & acc & acc32;
 	assign cc1_acc  = (REG_ADR == CCR1_ADR) & acc & acc32;
+`endif
 
 	always @(posedge clk_i)
 	  ack_o <= #1 ((reg_acc & acc32) | clut_ack) & ~(wbm_busy & REG_ADR == CTRL_ADR) & ~ack_o ;
